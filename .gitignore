@@ -1,0 +1,10 @@
+# Claves y secretos: NUNCA se suben
+.env
+
+# Datos locales de la app (perfil, contactos, suscripciones push, clave VAPID)
+data/*
+# ...pero sí subimos el cache de la demo (respuestas de ejemplo, sin datos reales)
+!data/demo.json
+
+__pycache__/
+.venv/
