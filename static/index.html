@@ -33,16 +33,31 @@ input,textarea{font:inherit;color:inherit}
 a{color:inherit}
 
 .escena{min-height:100dvh;display:flex;align-items:center;justify-content:center;gap:56px;padding:24px}
-.telefono{width:392px;height:min(852px,calc(100dvh - 48px));border-radius:52px;border:11px solid #121212;background:#121212;
+/* El teléfono mantiene su proporción (392:852) y se achica solo si no cabe a lo alto o a lo ancho */
+.telefono{aspect-ratio:392 / 852;height:min(852px,calc(100dvh - 48px));width:auto;max-width:calc(100vw - 48px);
+  border-radius:52px;border:11px solid #121212;background:#121212;
   box-shadow:0 30px 80px -20px rgba(20,20,30,.45);overflow:hidden;flex-shrink:0;position:relative}
 .telefono::before{content:"";position:absolute;top:9px;left:50%;transform:translateX(-50%);width:104px;height:30px;border-radius:20px;background:#121212;z-index:30}
 .pantalla{position:relative;height:100%;display:flex;flex-direction:column;background:var(--surface);border-radius:41px;overflow:hidden;transition:background .6s}
 .estado-bar{height:46px;flex-shrink:0;display:flex;align-items:flex-end;justify-content:space-between;padding:0 30px 6px;font-size:14px;font-weight:600}
+/* Tablets y ventanas angostas: solo el teléfono, sin panel lateral */
+@media (max-width:900px){
+  .escena{gap:0}
+  .lado{display:none!important}
+}
+/* Celulares: la app ocupa toda la pantalla */
 @media (max-width:560px){
   .escena{display:block;padding:0}
-  .telefono{width:100%;height:100dvh;border:0;border-radius:0;box-shadow:none}
+  .telefono{aspect-ratio:auto;width:100%;height:100dvh;max-width:none;border:0;border-radius:0;box-shadow:none}
   .telefono::before,.estado-bar{display:none}
   .pantalla{border-radius:0;padding-top:env(safe-area-inset-top)}
+}
+/* Pantallas muy bajas (ej. celular acostado): también a pantalla completa */
+@media (max-height:600px) and (max-width:1000px){
+  .escena{display:block;padding:0}
+  .telefono{aspect-ratio:auto;width:100%;height:100dvh;max-width:none;border:0;border-radius:0;box-shadow:none}
+  .telefono::before,.estado-bar{display:none}
+  .pantalla{border-radius:0}
   .lado{display:none!important}
 }
 
@@ -109,6 +124,8 @@ body.noche .llamar{color:#1a0f0c}
 .input:focus{border-color:var(--puente)}
 textarea.input{resize:vertical;min-height:90px;line-height:1.45}
 .dos{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.campo.dos>div{display:flex;flex-direction:column;justify-content:flex-end}
+.campo.dos>div>label{min-height:2.6em}
 .chips{display:flex;flex-wrap:wrap;gap:7px;margin-bottom:9px}
 .chips button{font-size:13.5px;font-weight:600;padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface)}
 .chips button.si{background:var(--puente);color:var(--puente-ink);border-color:var(--puente)}

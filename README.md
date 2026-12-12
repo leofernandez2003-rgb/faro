@@ -6,6 +6,18 @@ Faro es una capa de cuidado que una adolescente **conecta, por MCP, a la IA que 
 
 > Las llamadas, mensajes y reportes son **simulados**. Faro **no guarda conversaciones**.
 
+## Capturas
+
+| Inicio | Manual de bienvenida | Conecta tu IA |
+|:---:|:---:|:---:|
+| ![Inicio](capturas/01-inicio.png) | ![Manual](capturas/02-manual.png) | ![Conectar](capturas/03-conectar.png) |
+
+**Demo «antes vs. después» (dentro de Claude, con Faro conectado):**
+
+![Demo antes y después](capturas/04-demo.jpg)
+
+En el caso «No le digas a nadie»: a la izquierda, la IA sin Faro promete el secreto; a la derecha, con Faro, pasa a **modo ayuda**, da la Línea *4141 y llama a la persona de confianza.
+
 ## Cómo correrlo
 
 1. Tener Python 3.11+ instalado.
